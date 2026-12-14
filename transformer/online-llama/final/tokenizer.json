@@ -1,0 +1,244 @@
+{
+  "version": "1.0",
+  "truncation": {
+    "direction": "Right",
+    "max_length": 64,
+    "strategy": "LongestFirst",
+    "stride": 0
+  },
+  "padding": null,
+  "added_tokens": [
+    {
+      "id": 0,
+      "content": "<unk>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 1,
+      "content": "<|endoftext|>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 2,
+      "content": "<pad>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    }
+  ],
+  "normalizer": {
+    "type": "Sequence",
+    "normalizers": [
+      {
+        "type": "NFD"
+      },
+      {
+        "type": "Lowercase"
+      },
+      {
+        "type": "Strip",
+        "strip_left": true,
+        "strip_right": true
+      },
+      {
+        "type": "StripAccents"
+      }
+    ]
+  },
+  "pre_tokenizer": {
+    "type": "WhitespaceSplit"
+  },
+  "post_processor": {
+    "type": "TemplateProcessing",
+    "single": [
+      {
+        "SpecialToken": {
+          "id": "<|endoftext|>",
+          "type_id": 0
+        }
+      },
+      {
+        "Sequence": {
+          "id": "A",
+          "type_id": 0
+        }
+      }
+    ],
+    "pair": [
+      {
+        "Sequence": {
+          "id": "A",
+          "type_id": 0
+        }
+      },
+      {
+        "Sequence": {
+          "id": "B",
+          "type_id": 1
+        }
+      }
+    ],
+    "special_tokens": {
+      "<|endoftext|>": {
+        "id": "<|endoftext|>",
+        "ids": [
+          1
+        ],
+        "tokens": [
+          "<|endoftext|>"
+        ]
+      }
+    }
+  },
+  "decoder": null,
+  "model": {
+    "type": "WordLevel",
+    "vocab": {
+      "<unk>": 0,
+      "<|endoftext|>": 1,
+      "<pad>": 2,
+      "slipped": 3,
+      "yeah": 4,
+      "you": 5,
+      "didnt": 6,
+      "even": 7,
+      "have": 8,
+      "socks": 9,
+      "on": 10,
+      "what": 11,
+      "made": 12,
+      "slip": 13,
+      "just": 14,
+      "then": 15,
+      "oh": 16,
+      "the": 17,
+      "floor": 18,
+      "can": 19,
+      "we": 20,
+      "put": 21,
+      "her": 22,
+      "pajamas": 23,
+      "where": 24,
+      "are": 25,
+      "they": 26,
+      "theyre": 27,
+      "in": 28,
+      "bag": 29,
+      "wheres": 30,
+      "your": 31,
+      "i": 32,
+      "think": 33,
+      "its": 34,
+      "coat": 35,
+      "is": 36,
+      "it": 37,
+      "cot": 38,
+      "alright": 39,
+      "this": 40,
+      "cover": 41,
+      "come": 42,
+      "take": 43,
+      "off": 44,
+      "not": 45,
+      "going": 46,
+      "out": 47,
+      "yet": 48,
+      "caitlin": 49,
+      "wakie": 50,
+      "gone": 51,
+      "that": 52,
+      "pot": 53,
+      "there": 54,
+      "here": 55,
+      "cant": 56,
+      "find": 57,
+      "them": 58,
+      "look": 59,
+      "cheese": 60,
+      "whats": 61,
+      "doing": 62,
+      "make": 63,
+      "clothes": 64,
+      "smelly": 65,
+      "toys": 66,
+      "cups": 67,
+      "mugs": 68,
+      "my": 69,
+      "mummys": 70,
+      "grannys": 71,
+      "kitty": 72,
+      "ball": 73,
+      "he": 74,
+      "she": 75,
+      "seeing": 76,
+      "talking": 77,
+      "green": 78,
+      "cooking": 79,
+      "gray": 80,
+      "fresh": 81,
+      "dishes": 82,
+      "blue": 83,
+      "jumping": 84,
+      "red": 85,
+      "new": 86,
+      "running": 87,
+      "old": 88,
+      "box": 89,
+      "tub": 90,
+      "sit": 91,
+      "chair": 92,
+      "cup": 93,
+      "sink": 94,
+      "car": 95,
+      "bed": 96,
+      "table": 97,
+      "shelf": 98,
+      "plate": 99,
+      "want": 100,
+      "juice": 101,
+      "milk": 102,
+      "teddy": 103,
+      "more": 104,
+      "biscuits": 105,
+      "do": 106,
+      "a": 107,
+      "biscuit": 108,
+      "drink": 109,
+      "bath": 110,
+      "cuddle": 111,
+      "story": 112,
+      "banana": 113,
+      "dog": 114,
+      "sleeping": 115,
+      "cat": 116,
+      "baby": 117,
+      "dolly": 118,
+      "man": 119,
+      "give": 120,
+      "me": 121,
+      "spoon": 122,
+      "book": 123,
+      "shoe": 124,
+      "brush": 125,
+      "lets": 126,
+      "go": 127,
+      "to": 128,
+      "park": 129,
+      "shop": 130,
+      "beach": 131,
+      "zoo": 132,
+      "farm": 133
+    },
+    "unk_token": "<unk>"
+  }
+}
